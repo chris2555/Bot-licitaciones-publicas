@@ -1,0 +1,36 @@
+name: Ejecucion Semanal Licitaciones
+
+on:
+  schedule:
+    # Se ejecuta todos los lunes a las 08:00 UTC
+    # Minuto 0, Hora 8, Cualquier día del mes, Cualquier mes, Día 1 (Lunes)
+    - cron: '0 8 * * 1'
+  workflow_dispatch: # Permite ejecutarlo manualmente con un botón
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Descargar codigo
+      uses: actions/checkout@v4
+
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Instalar dependencias
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Instalar Navegadores Playwright
+      run: python -m playwright install chromium --with-deps
+
+    - name: Ejecutar Bot
+      env:
+        CORREO_EMISOR: ${{ secrets.CORREO_EMISOR }}
+        CORREO_RECEPTOR: ${{ secrets.CORREO_RECEPTOR }}
+        CORREO_PASSWORD: ${{ secrets.CORREO_PASSWORD }}
+        CORREO_CC: ${{ secrets.CORREO_CC }}
+      run: python bot_licitaciones.py
