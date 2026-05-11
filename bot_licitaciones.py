@@ -12,7 +12,7 @@ from email.message import EmailMessage
 load_dotenv()
 
 # === VARIABLE CENTRAL DE TIEMPO ===
-DIAS_A_ESCANEAR = 30  
+DIAS_A_ESCANEAR = 7  # Cambia este valor para ajustar el periodo de búsqueda (ej: 1, 3, 7, 14, etc.)  
 
 
 # === CONFIGURACIÓN DE CORREO ===
